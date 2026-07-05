@@ -30,7 +30,7 @@ func StandardDeviation(v []int64) float64 {
 	return math.Sqrt(Variance(v))
 }
 
-// Variance returns variance if the given sample.
+// Variance returns variance of the given sample.
 func Variance(values []int64) float64 {
 	if len(values) == 0 {
 		return 0.0
@@ -44,7 +44,7 @@ func Variance(values []int64) float64 {
 	return float64(sum) / float64(len(values))
 }
 
-// Max returns maximun value of the given sample.
+// Max returns maximum value of the given sample.
 func Max(values []int64) int64 {
 	if len(values) == 0 {
 		return 0
@@ -62,7 +62,7 @@ func Max(values []int64) int64 {
 	return max
 }
 
-// Min returns minimun value of the given sample.
+// Min returns minimum value of the given sample.
 func Min(values []int64) int64 {
 	if len(values) == 0 {
 		return 0

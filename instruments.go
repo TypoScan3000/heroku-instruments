@@ -1,6 +1,6 @@
-// Package instruments allows you to collects metrics over discrete time intervals.
+// Package instruments allows you to collect metrics over discrete time intervals.
 //
-// Collected metrics will only reflect observations from last time window only,
+// Collected metrics will only reflect observations from the last time window,
 // rather than including observations from prior windows, contrary to EWMA based metrics.
 //
 // 	timer := instruments.NewTimer(-1)
@@ -17,11 +17,11 @@
 // Instruments support two types of instruments:
 // Discrete instruments return a single value, and Sample instruments a sorted array of values.
 //
-// Theses base instruments are available:
+// These base instruments are available:
 //
 // - Counter: holds a counter that can be incremented or decremented.
 //
-// - Rate: tracks the rate of values per seconds.
+// - Rate: tracks the rate of values per second.
 //
 // - Reservoir: randomly samples values.
 //
@@ -31,10 +31,10 @@
 //
 // - Timer: tracks durations.
 //
-// You can create custom instruments or compose new instruments form the built-in
-// instruments as long as they implements the Sample or Discrete interfaces.
+// You can create custom instruments or compose new instruments from the built-in
+// instruments as long as they implement the Sample or Discrete interfaces.
 //
-// Registry enforce the Discrete and Sample interfaces,
+// Registry enforces the Discrete and Sample interfaces,
 // creating a custom Reporter should be trivial, for example:
 //
 // 	for k, m := range registry.Instruments() {
@@ -89,7 +89,7 @@ func (c *Counter) Update(v int64) {
 	atomic.AddInt64(&c.count, v)
 }
 
-// Snapshot returns the current value and reset the counter.
+// Snapshot returns the current value and resets the counter.
 func (c *Counter) Snapshot() int64 {
 	return atomic.SwapInt64(&c.count, 0)
 }
@@ -107,7 +107,7 @@ func NewRate() *Rate {
 	return NewRateScale(time.Second)
 }
 
-// NewRateScale creates a new rate instruments with the given unit.
+// NewRateScale creates a new rate instrument with the given unit.
 func NewRateScale(d time.Duration) *Rate {
 	return &Rate{
 		time:  time.Now().UnixNano(),
@@ -122,7 +122,7 @@ func (r *Rate) Update(v int64) {
 }
 
 // Snapshot returns the number of values per second since the last snapshot,
-// and reset the count to zero.
+// and resets the count to zero.
 func (r *Rate) Snapshot() int64 {
 	r.m.Lock()
 	defer r.m.Unlock()
@@ -133,13 +133,13 @@ func (r *Rate) Snapshot() int64 {
 	return Ceil(s * Scale(r.unit, time.Second))
 }
 
-// Derive tracks the rate of deltas per seconds.
+// Derive tracks the rate of deltas per second.
 type Derive struct {
 	rate  *Rate
 	value int64
 }
 
-// NewDerive creates a new derive instruments.
+// NewDerive creates a new derive instrument.
 func NewDerive(v int64) *Derive {
 	return &Derive{
 		value: v,
@@ -147,7 +147,7 @@ func NewDerive(v int64) *Derive {
 	}
 }
 
-// NewDeriveScale creates a new derive instruments with the given unit.
+// NewDeriveScale creates a new derive instrument with the given unit.
 func NewDeriveScale(v int64, d time.Duration) *Derive {
 	return &Derive{
 		value: v,
@@ -155,14 +155,14 @@ func NewDeriveScale(v int64, d time.Duration) *Derive {
 	}
 }
 
-// Update update rate value based on the stored previous value.
+// Update updates rate value based on the stored previous value.
 func (d *Derive) Update(v int64) {
 	p := atomic.SwapInt64(&d.value, v)
 	d.rate.Update(v - p)
 }
 
-// Snapshot returns the number of values per seconds since the last snapshot,
-// and reset the count to zero.
+// Snapshot returns the number of values per second since the last snapshot,
+// and resets the count to zero.
 func (d *Derive) Snapshot() int64 {
 	return d.rate.Snapshot()
 }

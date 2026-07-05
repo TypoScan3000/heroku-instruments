@@ -9,17 +9,17 @@ import (
 // DefaultRegistry is the default registry.
 var DefaultRegistry = NewRegistry()
 
-// Register a new instruments in the default registry.
+// Register a new instrument in the default registry.
 func Register(name string, v interface{}) interface{} {
 	return DefaultRegistry.Register(name, v)
 }
 
-// Get returns the named instruments from the default registry.
+// Get returns the named instrument from the default registry.
 func Get(name string) interface{} {
 	return DefaultRegistry.Get(name)
 }
 
-// Unregister remove the named instruments from the default registry.
+// Unregister removes the named instrument from the default registry.
 func Unregister(name string) {
 	DefaultRegistry.Unregister(name)
 }
@@ -35,7 +35,7 @@ type Registry struct {
 	m           sync.RWMutex
 }
 
-// NewRegistry creates a new Register.
+// NewRegistry creates a new Registry.
 func NewRegistry() *Registry {
 	return &Registry{
 		instruments: make(map[string]interface{}),
@@ -65,14 +65,14 @@ func (r *Registry) Register(name string, v interface{}) interface{} {
 	return nil
 }
 
-// Unregister remove from the registry the instrument matching the given name.
+// Unregister removes from the registry the instrument matching the given name.
 func (r *Registry) Unregister(name string) {
 	r.m.Lock()
 	defer r.m.Unlock()
 	delete(r.instruments, name)
 }
 
-// Snapshot returns and reset all instruments.
+// Snapshot returns and resets all instruments.
 func (r *Registry) Snapshot() map[string]interface{} {
 	r.m.Lock()
 	defer r.m.Unlock()
@@ -89,7 +89,7 @@ func (r *Registry) Instruments() map[string]interface{} {
 	return instruments
 }
 
-// Size returns the numbers of instruments in the registry.
+// Size returns the number of instruments in the registry.
 func (r *Registry) Size() int {
 	r.m.RLock()
 	defer r.m.RUnlock()

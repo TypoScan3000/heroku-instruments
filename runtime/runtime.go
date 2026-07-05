@@ -99,14 +99,14 @@ type Goroutine struct {
 	g *instruments.Gauge
 }
 
-// NewGoroutine creats a new Goroutine.
+// NewGoroutine creates a new Goroutine.
 func NewGoroutine() *Goroutine {
 	return &Goroutine{
 		g: instruments.NewGauge(0),
 	}
 }
 
-// Update udpates the number of existing goroutines.
+// Update updates the number of existing goroutines.
 func (gr *Goroutine) Update() {
 	gr.g.Update(int64(runtime.NumGoroutine()))
 }
@@ -121,7 +121,7 @@ type Cgo struct {
 	g *instruments.Gauge
 }
 
-// NewCgo creats a new Cgo.
+// NewCgo creates a new Cgo.
 func NewCgo() *Cgo {
 	return &Cgo{
 		g: instruments.NewGauge(0),
@@ -222,7 +222,7 @@ func (m *Mallocs) Snapshot() int64 {
 	return m.d.Snapshot()
 }
 
-// Pauses collects pauses times.
+// Pauses collects pause times.
 type Pauses struct {
 	r   *instruments.Reservoir
 	n   uint32
